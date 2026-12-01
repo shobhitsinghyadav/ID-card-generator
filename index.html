@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ID Card Generator System</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f8;
+    color: #1e293b;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 22px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 27px;
+}
+
+header p {
+    margin-top: 8px;
+    color: #cbd5e1;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.form-box, .preview-box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #00000010;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #172554;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 14px 0 7px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #2563eb;
+    border-color: transparent;
+}
+
+button {
+    border: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 18px;
+}
+
+.generate {
+    background: #2563eb;
+    color: white;
+    width: 100%;
+}
+
+.generate:hover {
+    background: #1d4ed8;
+}
+
+/* ID CARD */
+
+.card {
+    width: 100%;
+    max-width: 340px;
+    min-height: 490px;
+    margin: 15px auto;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px #0002;
+    border: 1px solid #ddd;
+    text-align: center;
+    position: relative;
+}
+
+.card-header {
+    background: linear-gradient(135deg,#172554,#2563eb);
+    color: white;
+    padding: 25px 12px 35px;
+}
+
+.card-header h3 {
+    font-size: 21px;
+}
+
+.card-header p {
+    font-size: 11px;
+    margin-top: 7px;
+    letter-spacing: 1px;
+}
+
+.photo {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    border: 5px solid white;
+    object-fit: cover;
+    background: #e2e8f0;
+    margin-top: -25px;
+    position: relative;
+}
+
+.card-body {
+    padding: 12px 20px;
+}
+
+.card-body h2 {
+    font-size: 22px;
+    margin: 10px 0 5px;
+    color: #172554;
+}
+
+.role {
+    color: #2563eb;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.details {
+    text-align: left;
+    margin-top: 22px;
+}
+
+.details p {
+    padding: 9px 0;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+}
+
+.details strong {
+    color: #172554;
+}
+
+.card-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 12px;
+    background: #172554;
+    color: white;
+    font-size: 11px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.print-btn {
+    background: #16a34a;
+    color: white;
+}
+
+.reset-btn {
+    background: #64748b;
+    color: white;
+}
+
+@media(max-width:750px) {
+    .container {
+        grid-template-columns: 1fr;
+        margin: 15px auto;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    header, .form-box, .preview-box h2,
+    .buttons {
+        display: none !important;
+    }
+
+    .container {
+        display: block;
+        margin: 0;
+        padding: 0;
+    }
+
+    .preview-box {
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .card {
+        margin: 20px auto;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+        border: 1px solid #ddd;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🪪 ID Card Generator</h1>
+    <p>Professional Identity Card Management System</p>
+</header>
+
+<div class="container">
+
+    <!-- INPUT FORM -->
+
+    <div class="form-box">
+
+        <h2>Enter Personal Details</h2>
+
+        <label>Organization Name</label>
+        <input type="text" id="org"
+        placeholder="ABC Institute" value="ABC INSTITUTE">
+
+        <label>Person Name</label>
+        <input type="text" id="name"
+        placeholder="Enter full name">
+
+        <label>ID Number</label>
+        <input type="text" id="id"
+        placeholder="STU2026001">
+
+        <label>Designation</label>
+        <select id="role">
+            <option>Student</option>
+            <option>Teacher</option>
+            <option>Manager</option>
+            <option>Employee</option>
+            <option>Staff</option>
+        </select>
+
+        <label>Department</label>
+        <input type="text" id="department"
+        placeholder="Computer Science">
+
+        <label>Date of Birth</label>
+        <input type="date" id="dob">
+
+        <label>Phone Number</label>
+        <input type="tel" id="phone"
+        placeholder="Enter phone number">
+
+        <label>Upload Photograph</label>
+        <input type="file" id="photo"
+        accept="image/*">
+
+        <button class="generate" onclick="generateCard()">
+            Generate ID Card
+        </button>
+
+    </div>
+
+    <!-- CARD PREVIEW -->
+
+    <div class="preview-box">
+
+        <h2>Live ID Card Preview</h2>
+
+        <div class="card">
+
+            <div class="card-header">
+                <h3 id="showOrg">ABC INSTITUTE</h3>
+                <p>IDENTITY CARD</p>
+            </div>
+
+            <img id="showPhoto"
+            class="photo"
+            src="https://placehold.co/200x200/e2e8f0/172554?text=PHOTO"
+            alt="Profile photo">
+
+            <div class="card-body">
+
+                <h2 id="showName">YOUR NAME</h2>
+
+                <p class="role" id="showRole">
+                    STUDENT
+                </p>
+
+                <div class="details">
+
+                    <p>
+                        <strong>ID No:</strong>
+                        <span id="showId">---</span>
+                    </p>
+
+                    <p>
+                        <strong>Department:</strong>
+                        <span id="showDepartment">---</span>
+                    </p>
+
+                    <p>
+                        <strong>DOB:</strong>
+                        <span id="showDob">---</span>
+                    </p>
+
+                    <p>
+                        <strong>Phone:</strong>
+                        <span id="showPhone">---</span>
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="card-footer">
+                SAMPLE ID CARD • NOT AN OFFICIAL CREDENTIAL
+            </div>
+
+        </div>
+
+        <div class="buttons">
+
+            <button class="print-btn" onclick="printCard()">
+                🖨 Print / Save PDF
+            </button>
+
+            <button class="reset-btn" onclick="resetForm()">
+                Reset
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// GENERATE ID CARD
+
+function generateCard() {
+
+    const name = document.getElementById("name").value.trim();
+    const id = document.getElementById("id").value.trim();
+
+    if (!name || !id) {
+        alert("Please enter Name and ID Number!");
+        return;
+    }
+
+    document.getElementById("showOrg").textContent =
+        document.getElementById("org").value || "ORGANIZATION";
+
+    document.getElementById("showName").textContent =
+        name.toUpperCase();
+
+    document.getElementById("showId").textContent =
+        id;
+
+    document.getElementById("showRole").textContent =
+        document.getElementById("role").value.toUpperCase();
+
+    document.getElementById("showDepartment").textContent =
+        document.getElementById("department").value || "---";
+
+    document.getElementById("showDob").textContent =
+        document.getElementById("dob").value || "---";
+
+    document.getElementById("showPhone").textContent =
+        document.getElementById("phone").value || "---";
+
+    alert("ID Card Generated Successfully!");
+}
+
+// UPLOAD PHOTO
+
+document.getElementById("photo").addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select an image!");
+        this.value = "";
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        alert("Image must be smaller than 5 MB.");
+        this.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+        document.getElementById("showPhoto").src =
+            event.target.result;
+    };
+
+    reader.readAsDataURL(file);
+
+});
+
+// PRINT CARD
+
+function printCard() {
+
+    const name = document.getElementById("showName").textContent;
+    const id = document.getElementById("showId").textContent;
+
+    if (name === "YOUR NAME" || id === "---") {
+        alert("Generate the ID card first!");
+        return;
+    }
+
+    window.print();
+}
+
+// RESET
+
+function resetForm() {
+
+    document.querySelectorAll("input").forEach(input => {
+        input.value = "";
+    });
+
+    document.getElementById("role").value = "Student";
+
+    document.getElementById("showName").textContent = "YOUR NAME";
+    document.getElementById("showId").textContent = "---";
+    document.getElementById("showOrg").textContent = "ABC INSTITUTE";
+    document.getElementById("showRole").textContent = "STUDENT";
+    document.getElementById("showDepartment").textContent = "---";
+    document.getElementById("showDob").textContent = "---";
+    document.getElementById("showPhone").textContent = "---";
+
+    document.getElementById("showPhoto").src =
+        "https://placehold.co/200x200/e2e8f0/172554?text=PHOTO";
+}
+
+</script>
+
+</body>
+</html>
